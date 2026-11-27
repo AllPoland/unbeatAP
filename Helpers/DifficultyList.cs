@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Arcade.UI.SongSelect;
 using Newtonsoft.Json;
 
 namespace UNBEATAP.Helpers;
@@ -35,6 +36,7 @@ public static class DifficultyList
 
     private static List<string> currentDifficulties = new List<string>();
     private static List<string> visibleDifficulties = new List<string>();
+    private static List<string> enabledSongs = new List<string>();
 
 
     public static List<string> GetDifficulties()
@@ -46,6 +48,21 @@ public static class DifficultyList
     public static List<string> GetVisibleDifficulties()
     {
         return visibleDifficulties;
+    }
+
+    public static List<string> GetEnabledSongs()
+    {
+        if(enabledSongs.Any())
+        {
+            return enabledSongs;
+        }
+        Dictionary<string, ArcadeSongDatabase.BeatmapItem> songs = ArcadeSongDatabase.Instance.SongDatabase;
+        foreach(ArcadeSongDatabase.BeatmapItem song in songs.Values)
+        {
+            enabledSongs.Add(song.Song.name.ToLower());
+        }
+
+        return enabledSongs;
     }
 
 
@@ -100,7 +117,8 @@ public static class DifficultyList
     public static bool TryAddSongItem(string songName, int diffIndex, int minDiff, int maxDiff)
     {
         string internalName = GetInternalName(songName);
-        if(string.IsNullOrEmpty(internalName))
+        // this should fix a crash when you have DLC songs unlocked, but don't have the DLC
+        if(string.IsNullOrEmpty(internalName) || !GetEnabledSongs().Contains(internalName))
         {
             return false;
         }
