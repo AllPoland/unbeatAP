@@ -38,7 +38,8 @@
         "easy",
         "normal",
         "hard",
-        "unbeatable"
+        "unbeatable",
+        "star"
     ],
     "yeahx6": [
         "beginner",
@@ -429,6 +430,22 @@
         "hard",
         "unbeatable"
     ],
+    "reflecting back seven years different remix": [
+        "beginner",
+        "easy",
+        "normal",
+        "hard",
+        "unbeatable",
+        "star"
+    ],
+    "no signal postergirlxoxo vip": [
+        "beginner",
+        "easy",
+        "normal",
+        "hard",
+        "unbeatable",
+        "star"
+    ],
     "war den ac": [
         "beginner",
         "easy",
@@ -489,6 +506,14 @@
         "normal",
         "hard",
         "unbeatable"
+    ],
+    "proper break beat": [
+        "beginner",
+        "easy",
+        "normal",
+        "hard",
+        "unbeatable",
+        "star"
     ],
     "waiting lumena": [
         "beginner",
@@ -773,6 +798,14 @@
         "unbeatable"
     ],
     "misery index": [
+        "beginner",
+        "easy",
+        "normal",
+        "hard",
+        "unbeatable",
+        "star"
+    ],
+    "square up locked in": [
         "beginner",
         "easy",
         "normal",
